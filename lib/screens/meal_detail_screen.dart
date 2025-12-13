@@ -3,7 +3,6 @@ import '../services/api_service.dart';
 
 class MealDetailScreen extends StatefulWidget {
   final String id;
-
   const MealDetailScreen({required this.id, super.key});
 
   @override
@@ -16,56 +15,38 @@ class _MealDetailScreenState extends State<MealDetailScreen> {
   @override
   void initState() {
     super.initState();
-    load();
+    loadMeal();
   }
 
-  void load() async {
+  void loadMeal() async {
     meal = await ApiService.getMealDetail(widget.id);
     setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
-    if (meal == null) return Center(child: CircularProgressIndicator());
+    if (meal == null) return const Center(child: CircularProgressIndicator());
 
     return Scaffold(
-      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-      appBar: AppBar(
-        backgroundColor: Theme.of(context).primaryColor,
-        title: Text(meal.name, style: const TextStyle(color: Colors.white)),
-      ),
+      appBar: AppBar(title: Text(meal.name)),
       body: SingleChildScrollView(
-        padding: EdgeInsets.all(12),
+        padding: const EdgeInsets.all(12),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Image.network(meal.thumbnail),
-            SizedBox(height: 12),
-            Text(
-              "Ingredients:",
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Theme.of(context).colorScheme.secondary,
-              ),
-            ),
+            const SizedBox(height: 12),
+            const Text("Ingredients:", style: TextStyle(fontSize: 20)),
             ...meal.ingredients.map((i) => Text("• $i")),
-            SizedBox(height: 12),
-            Text(
-              "Instructions:",
-              style: TextStyle(
-                fontSize: 20,
-                fontWeight: FontWeight.bold,
-                color: Theme.of(context).colorScheme.secondary,
-              ),
-            ),
+            const SizedBox(height: 12),
+            const Text("Instructions:", style: TextStyle(fontSize: 20)),
             Text(meal.instructions),
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             if (meal.youtube.isNotEmpty)
               TextButton(
-                child: Text("YouTube video"),
+                child: const Text("YouTube video"),
                 onPressed: () {
-                  // open youtube
+                  // open YouTube
                 },
               ),
           ],

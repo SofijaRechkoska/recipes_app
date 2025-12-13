@@ -47,23 +47,30 @@ class _MealsScreenState extends State<MealsScreen> {
       ),
       body: Column(
         children: [
-          TextField(
-            controller: controller,
-            onChanged: search,
-            decoration: InputDecoration(
-              filled: true,
-              fillColor: Theme.of(context).cardColor, // Light Grey
-              prefixIcon: const Icon(Icons.search, color: Colors.grey),
-              hintText: "Search category...",
-              border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(10),
-                borderSide: BorderSide.none,
+          Padding(
+            padding: const EdgeInsets.all(8),
+            child: TextField(
+              controller: controller,
+              onChanged: search,
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: Theme.of(context).cardColor,
+                prefixIcon: const Icon(Icons.search, color: Colors.grey),
+                hintText: "Search meal...",
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
+                  borderSide: BorderSide.none,
+                ),
               ),
             ),
           ),
           Expanded(
             child: GridView.count(
               crossAxisCount: 2,
+              crossAxisSpacing: 10,
+              mainAxisSpacing: 10,
+              childAspectRatio: 0.75,
+              padding: const EdgeInsets.all(10),
               children: filtered.map((meal) {
                 return MealCard(
                   meal: meal,
